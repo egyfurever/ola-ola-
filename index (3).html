@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:wght@400;700&display=swap');
+:root{--bg:#0d0905; --text:#f5e6c8; --gold:#d4af37; --darkgold:#8b7355; --marble:#1a1611; --red:#7a1f1f;}
+html, body {background:var(--bg)!important; margin:0; color:var(--text); font-family:'Playfair Display',serif; line-height:1.9; background-image:url('https://www.transparenttextures.com/patterns/marble.png');}
+h1,h2,h3{font-family:'Cinzel',serif; letter-spacing:3px; text-transform:uppercase;}
+
+/* MAJESTIC GATE */
+#gate{position:fixed; top:0; left:0; width:100%; height:100%; background:url('https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?q=80&w=2000') no-repeat center/cover; z-index:9999; display:flex; justify-content:center; align-items:center;}
+#gate::before{content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(rgba(13,9,5,0.9), rgba(0,0,0,0.95));}
+.gate-box{background:linear-gradient(135deg, #1a1611 0%, #0d0905 100%); border:3px solid var(--gold); padding:60px; text-align:center; position:relative; z-index:2; box-shadow:0 0 60px var(--gold), inset 0 0 30px rgba(212,175,55,0.2);}
+.gate-box h2{color:var(--gold); font-size:3.2rem; margin-bottom:20px; font-weight:900;}
+.gate-box p{font-size:1.4rem; margin-bottom:30px; font-style:italic;}
+.gate-btn{padding:18px 50px; margin:12px; font-size:1.4rem; font-family:'Cinzel'; border:2px solid var(--gold); background:var(--marble); color:var(--gold); cursor:pointer; transition:0.4s; font-weight:700;}
+.gate-btn:hover{background:var(--gold); color:#000; transform:scale(1.05); box-shadow:0 0 20px var(--gold);}
+
+/* MAJESTIC TOP BAR */
+.topbar{display:flex; justify-content:space-between; padding:20px 60px; background:linear-gradient(180deg, #1a1611 0%, #0d0905 100%); color:var(--gold); font-weight:700; font-size:1.1rem; border-bottom:3px solid var(--gold); box-shadow:0 4px 20px rgba(212,175,55,0.3);}
+
+.hero{text-align:center; padding:60px 20px; background:linear-gradient(180deg, #0d0905 0%, #1a1611 100%); border-bottom:3px solid var(--gold);}
+h1 {color:var(--gold); text-align:center; font-size:5rem; text-shadow:0 0 30px var(--gold); margin:0; font-weight:900;}
+.arabic{font-size:2.5rem; display:block; color:var(--gold); margin-top:10px;}
+
+/* MAJESTIC TABS */
+.nav-tabs{display:flex; justify-content:center; gap:0; background:var(--marble); border-bottom:3px solid var(--gold);}
+.tab-btn{padding:22px 50px; background:transparent; color:var(--text); border:none; border-bottom:4px solid transparent; font-family:'Cinzel'; font-size:1.3rem; cursor:pointer; flex:1; font-weight:700; transition:0.3s;}
+.tab-btn:hover{background:rgba(212,175,55,0.1);}
+.tab-btn.active{background:linear-gradient(180deg, var(--gold) 0%, var(--darkgold) 100%); color:#000; border-bottom:4px solid #000;}
+
+.section{display:none; padding:50px 20px; max-width:1200px; margin:auto;}
+.section.active{display:block;}
+.section-title{text-align:center; font-size:3.5rem; color:var(--gold); margin-bottom:50px; text-shadow:0 0 15px var(--gold);}
+
+/* MAJESTIC FOUNDER CARD - LIKE ROYAL SCROLL */
+.founder-card{background:linear-gradient(135deg, #1a1611 0%, #0d0905 100%); border:4px solid var(--gold); margin:40px 0; padding:0; display:flex; gap:0; box-shadow:0 0 50px rgba(212,175,55,0.5), inset 0 0 40px rgba(212,175,55,0.1);}
+.founder-img{width:400px; height:350px; object-fit:cover; flex-shrink:0; border-right:4px solid var(--gold); filter:sepia(0.3);}
+.founder-info{padding:50px; flex:1;}
+.founder-title{color:var(--gold); font-size:3.5rem; font-family:'Cinzel'; margin:0 0 15px 0; text-shadow:0 0 15px var(--gold); font-weight:900;}
+.crown{color:var(--gold); font-size:2.5rem;}
+
+/* MAJESTIC CARDS - LIKE ANCIENT TABLETS */
+.card{background:linear-gradient(135deg, #1a1611 0%, #0d0905 100%); border:2px solid var(--darkgold); border-left:8px solid var(--gold); margin:35px 0; padding:0; display:flex; gap:0; box-shadow:0 10px 40px rgba(0,0,0,0.6); transition:0.4s;}
+.card:hover{transform:translateY(-5px); box-shadow:0 15px 50px rgba(212,175,55,0.4);}
+.card-img{width:350px; height:260px; object-fit:cover; flex-shrink:0; border-right:2px solid var(--darkgold); filter:sepia(0.2);}
+.card-info{padding:35px; flex:1;}
+.card-title{color:var(--gold); font-size:2.4rem; font-family:'Cinzel'; margin:0 0 12px 0; font-weight:700;}
+.card-year{background:linear-gradient(135deg, var(--gold) 0%, var(--darkgold) 100%); color:#000; padding:10px 20px; font-weight:700; display:inline-block; margin-bottom:18px; font-size:1.1rem; border-radius:2px;}
+.card-desc{line-height:2; font-size:1.15rem; color:#e8dcc4; margin-bottom:20px;}
+.card-stats{display:flex; gap:12px; flex-wrap:wrap;}
+.stat{padding:12px 18px; background:#000; border:1px solid var(--gold); color:var(--gold); font-weight:700; font-family:'Cinzel';}
+
+@media(max-width:900px){.card,.founder-card{flex-direction:column;}.card-img,.founder-img{width:100%;} }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-box">
+    <h2>⚜️ ENTER THE ARCHIVE ⚜️</h2>
+    <p>DO YOU PLEDGE LOYALTY TO AKERKAW?</p>
+    <button class="gate-btn" onclick="enterSite()">YES, MY EMPEROR</button>
+    <button class="gate-btn" onclick="leaveSite()">NO</button>
+  </div>
+</div>
+
+<div id="mainSite" style="display:none;">
+<div class="topbar"><div>AKERKAW 9RA // IMPERIAL ARCHIVE</div><div>REIGN: ETERNAL</div></div>
+<header class="hero">
+  <h1>AKERKAW 9RA <span class="arabic">اقرأ</span></h1>
+  <p>WHERE HISTORY IS WRITTEN IN GOLD</p>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('founder')">👑 THE FOUNDER</button>
+    <button class="tab-btn" onclick="openTab('wars')">⚔️ WARS & EMPIRES</button>
+    <button class="tab-btn" onclick="openTab('people')">👑 KINGS & GENIUSES</button>
+    <button class="tab-btn" onclick="openTab('events')">📜 AGES & REVOLUTIONS</button>
+  </div>
+</header>
+
+<!-- FOUNDER SECTION -->
+<div id="founder" class="section active">
+<h2 class="section-title">THE EMPEROR AKERKAW <span class="crown">👑</span></h2>
+
+<div class="founder-card">
+  <img class="founder-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800">
+  <div class="founder-info">
+    <h3 class="founder-title">AKERKAW</h3>
+    <span class="card-year">ARCHITECT OF ETERNITY</span>
+    <p class="card-desc">
+    In an age of ignorance, one man rose. AKERKAW.
+    <br><br>
+    He saw civilizations fall and be forgotten. He saw the blood of warriors and the minds of geniuses fade into dust. And he swore: "Never again."
+    <br><br>
+    <b>THE VISION:</b> To forge an archive so majestic that emperors would kneel to read it. To make history not a burden, but a crown.
+    <br><br>
+    <b>AKERKAW 9RA "اقرأ"</b> - The command given to humanity. READ. LEARN. CONQUER THROUGH KNOWLEDGE.
+    <br><br>
+    Legend says he built this empire of knowledge in solitude, with the fire of a thousand suns in his eyes. His name is now etched in gold beside the greats.
+    </p>
+    <div class="card-stats">
+      <span class="stat">TITLE: EMPEROR & SCHOLAR</span>
+      <span class="stat">CREED: KNOWLEDGE IS POWER</span>
+      <span class="stat">LEGACY: IMMORTAL</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WARS SECTION -->
+<div id="wars" class="section">
+<h2 class="section-title">WARS & EMPIRES</h2>
+
+<div class="card"><img class="card-img" src="https://upload.wikimedia.org/wikipedia/commons/6/6c/WWII_Montage.jpg"><div class="card-info"><h3 class="card-title">WORLD WAR II</h3><span class="card-year">1939 - 1945</span><p class="card-desc">Deadliest war in history. 70-85 million dead. Nazi Germany led by Hitler tried to conquer Europe. Japan attacked Pearl Harbor. Key battles: Stalingrad, D-Day, Midway. USA dropped atomic bombs on Hiroshima and Nagasaki. Holocaust killed 6 million Jews. Aftermath: Cold War started, UN created, and 50+ countries gained independence.</p><div class="card-stats"><span class="stat">CASUALTIES: 70-85 MILLION</span><span class="stat">DURATION: 6 YEARS</span></div></div></div>
+
+<div class="card"><img class="card-img" src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Mongol_Empire_map.jpg"><div class="card-info"><h3 class="card-title">MONGOL CONQUESTS</h3><span class="card-year">1206 - 1368</span><p class="card-desc">Genghis Khan united Mongols and conquered 24M km². Largest land empire ever. Destroyed Baghdad 1258 ending Islamic Golden Age. Used horse archers and terror tactics. Created Pax Mongolica - 100 years of safe Silk Road trade.</p><div class="card-stats"><span class="stat">SIZE: 24 MILLION KM²</span><span class="stat">LEADER: GENGHIS KHAN</span></div></div></div>
+
+<div class="card"><img class="card-img" src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Viking_raid.jpg"><div class="card-info"><h3 class="card-title">VIKING RAIDS</h3><span class="card-year">793 - 1066</span><p class="card-desc">Nordic warriors from Norway, Denmark, Sweden. Raided Europe for 300 years in dragon ships. Sacked Paris, London, Lindisfarne. Master sailors who reached America 500 years before Columbus. Feared for brutality but also traders and settlers.</p><div class="card-stats"><span class="stat">DURATION: 273 YEARS</span><span class="stat">REACHED: NORTH AMERICA</span></div></div></div>
+
+</div>
+
+<!-- PEOPLE SECTION -->
+<div id="people" class="section">
+<h2 class="section-title">KINGS & GENIUSES</h2>
+
+<div class="card"><img class="card-img" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Adolf_Hitler_1938.jpg"><div class="card-info"><h3 class="card-title">ADOLF HITLER</h3><span class="card-year">1889 - 1945</span><p class="card-desc">Dictator of Nazi Germany. Started WW2 and Holocaust. Blamed Jews for Germany's problems. Created Nazi party and took power 1933. Conquered Poland, France, and most of Europe. Tried to exterminate all Jews: 6 million killed. Committed suicide in Berlin bunker 1945.</p><div class="card-stats"><span class="stat">REIGN: 1933-1945</span><span class="stat">CRIME: WW2 + HOLOCAUST</span></div></div></div>
+
+<div class="card"><img class="card-img" src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Saddam_Hussein.jpg"><div class="card-info"><h3 class="card-title">SADDAM HUSSEIN</h3><span class="card-year">1937 - 2006</span><p class="card-desc">Dictator of Iraq 1979-2003. Ruled with secret police and fear. Started 8 year war with Iran: 1 million dead. Invaded Kuwait 1990 causing Gulf War. Used chemical weapons on Kurds in Halabja killing 5,000. Overthrown by USA in 2003. Executed by hanging 2006.</p><div class="card-stats"><span class="stat">REIGN: 24 YEARS</span><span class="stat">WARS: IRAN + GULF</span></div></div></div>
+
+<div class="card"><img class="card-img" src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Joseph_Stalin_1942.jpg"><div class="card-info"><h3 class="card-title">JOSEPH STALIN</h3><span class="card-year">1878 - 1953</span><p class="card-desc">Dictator of USSR 1924-1953. Took over after Lenin. Killed 20 million people through purges, famine, and gulags. Industrialized Russia with 5 year plans. Led USSR to defeat Nazi Germany in WW2. Created Cold War and nuclear weapons. One of deadliest leaders in history.</p><div class="card-stats"><span class="stat">REIGN: 29 YEARS</span><span class="stat">DEAD: 20 MILLION</span></div></div></div>
+
+</div>
+
+<!-- EVENTS SECTION -->
+<div id="events" class="section">
+<h2 class="section-title">AGES & REVOLUTIONS</h2>
+
+<div class="card"><img class="card-img" src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Industrial_Revolution.jpg"><div class="card-info"><h3 class="card-title">INDUSTRIAL REVOLUTION</h3><span class="card-year">1760 - 1840</span><p class="card-desc">Started in Britain. Steam engine replaced human labor. Created factories, trains, and mass production. Cities grew 10x bigger. Life expectancy doubled. This 80 years changed more than previous 10,000 years of history.</p><div class="card-stats"><span class="stat">START: 1760</span><span class="stat">KEY: STEAM ENGINE</span></div></div></div>
+
+</div>
+</div>
+
+<script>
+function enterSite(){document.getElementById('gate').style.display='none'; document.getElementById('mainSite').style.display='block';}
+function leaveSite(){window.location.href='https://www.google.com';}
+function openTab(tabName) {
+  var i, sections, tabs;
+  sections = document.getElementsByClassName("section");
+  for (i = 0; i < sections.length; i++) { sections[i].classList.remove("active"); }
+  tabs = document.getElementsByClassName("tab-btn");
+  for (i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+  document.getElementById(tabName).classList.add("active");
+  event.currentTarget.classList.add("active");
+}
+</script>
+</body>
+</html>
